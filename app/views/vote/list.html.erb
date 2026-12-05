@@ -1,27 +1,20 @@
-<% provide(:title, 'Question List') %>
-<center><h2><span id='title'>Please Place Your Vote</span></h2></center>
-
+<% content_for :title, "Question List" %>
+<center><h2><span id="title">Please Place Your Vote</span></h2></center>
 You can vote on whichever issues you care to vote at this time and return
 later to vote on other issues.
-
-<%= form_tag :action => 'record_votes' do %>
+<%= form_with url: vote_record_votes_path, data: { turbo: false } do %>
   <%= hidden_field_tag(:username, @uname) %>
-
   <ol>
-    <% for question in @questions %>
-      <p>
-        <li><font size=+1><%= question.body %>   
-          <%= select('question', question.id,
-                     [['Your vote?', :no_vote], ['Yes', :yes], ['No', :no],
-                      ['Abstain', :abstain]]) %>
+    <% @questions.each do |question| %>
+      <li>
+        <font size="+1"><%= question.body %>
+          <%= select("question", question.id,
+                     [ [ "Your vote?", :no_vote ], [ "Yes", :yes ], [ "No", :no ], [ "Abstain", :abstain ] ]) %>
         </font>
         <br />
-        <font size=-1>(Vote due by: <%= question.end %>)</font>
-        </li>
+        <font size="-1">(Vote due by: <%= question.end %>)</font>
+      </li>
     <% end %>
   </ol>
-
-  <b />
-
-  <center><%= submit_tag 'Place Vote(s)' %></center>
+  <center><%= submit_tag "Place Vote(s)" %></center>
 <% end %>

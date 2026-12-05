@@ -1,19 +1,10 @@
-<p id="notice"><%= notice %></p>
+<p style="color: green"><%= notice %></p>
 
-<p>
-  <strong>Body:</strong>
-  <%= @question.body %>
-</p>
+<%= render @question %>
 
-<p>
-  <strong>Start:</strong>
-  <%= @question.start %>
-</p>
+<div>
+  <%= link_to "Edit this question", edit_question_path(@question) %> |
+  <%= link_to "Back to questions", questions_path %>
 
-<p>
-  <strong>End:</strong>
-  <%= @question.end %>
-</p>
-
-<%= link_to 'Edit', edit_question_path(@question) %> |
-<%= link_to 'Back', questions_path %>
+  <%= button_to "Destroy this question", @question, method: :delete %>
+</div>

@@ -1,5 +1,11 @@
-<h1>New Question</h1>
+<% content_for :title, "New question" %>
 
-<%= render 'form' %>
+<h1>New question</h1>
 
-<%= link_to 'Back', questions_path %>
+<%= render "form", question: @question %>
+
+<br>
+
+<div>
+  <%= link_to "Back to questions", questions_path %>
+</div>

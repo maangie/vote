@@ -1,4 +1,4 @@
-class CreateVoteRecords < ActiveRecord::Migration
+class CreateVoteRecords < ActiveRecord::Migration[4.2]
   def change
     create_table :vote_records do |t|
       t.integer :voter_id

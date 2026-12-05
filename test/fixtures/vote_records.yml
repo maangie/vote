@@ -1,0 +1,4 @@
+alice_holiday:
+  voter: alice
+  question: holiday
+  is_yes: true

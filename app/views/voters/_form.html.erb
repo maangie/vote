@@ -1,25 +1,27 @@
-<%= form_for(@voter) do |f| %>
-  <% if @voter.errors.any? %>
-    <div id="error_explanation">
-      <h2><%= pluralize(@voter.errors.count, "error") %> prohibited this voter from being saved:</h2>
+<%= form_with(model: voter) do |form| %>
+  <% if voter.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(voter.errors.count, "error") %> prohibited this voter from being saved:</h2>
 
       <ul>
-      <% @voter.errors.full_messages.each do |message| %>
-        <li><%= message %></li>
-      <% end %>
+        <% voter.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
       </ul>
     </div>
   <% end %>
 
-  <div class="field">
-    <%= f.label :username %><br>
-    <%= f.text_field :username %>
+  <div>
+    <%= form.label :username, style: "display: block" %>
+    <%= form.text_field :username %>
   </div>
-  <div class="field">
-    <%= f.label :password %><br>
-    <%= f.text_field :password %>
+
+  <div>
+    <%= form.label :password, style: "display: block" %>
+    <%= form.text_field :password %>
   </div>
-  <div class="actions">
-    <%= f.submit %>
+
+  <div>
+    <%= form.submit %>
   </div>
 <% end %>

@@ -1,1 +1,1 @@
-json.extract! @vote_record, :id, :voter_id, :question_id, :is_yes, :created_at, :updated_at
+json.partial! "vote_records/vote_record", vote_record: @vote_record

@@ -1,31 +1,16 @@
-<p id="notice"><%= notice %></p>
+<p style="color: green"><%= notice %></p>
 
-<h1>Listing Vote Records</h1>
+<% content_for :title, "Vote records" %>
 
-<table>
-  <thead>
-    <tr>
-      <th>Voter</th>
-      <th>Question</th>
-      <th>Is yes</th>
-      <th colspan="3"></th>
-    </tr>
-  </thead>
+<h1>Vote records</h1>
 
-  <tbody>
-    <% @vote_records.each do |vote_record| %>
-      <tr>
-        <td><%= vote_record.voter_id %></td>
-        <td><%= vote_record.question_id %></td>
-        <td><%= vote_record.is_yes %></td>
-        <td><%= link_to 'Show', vote_record %></td>
-        <td><%= link_to 'Edit', edit_vote_record_path(vote_record) %></td>
-        <td><%= link_to 'Destroy', vote_record, method: :delete, data: { confirm: 'Are you sure?' } %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<div id="vote_records">
+  <% @vote_records.each do |vote_record| %>
+    <%= render vote_record %>
+    <p>
+      <%= link_to "Show this vote record", vote_record %>
+    </p>
+  <% end %>
+</div>
 
-<br>
-
-<%= link_to 'New Vote record', new_vote_record_path %>
+<%= link_to "New vote record", new_vote_record_path %>

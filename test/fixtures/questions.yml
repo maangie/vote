@@ -1,0 +1,23 @@
+# 受付期間中で、alice がまだ投票していない質問
+lunch:
+  body: お昼はカレーにしますか?
+  start: <%= 1.day.ago.to_fs(:db) %>
+  end: <%= 1.day.from_now.to_fs(:db) %>
+
+# 受付期間中で、alice が投票済みの質問
+holiday:
+  body: 来週の金曜日を休みにしますか?
+  start: <%= 1.day.ago.to_fs(:db) %>
+  end: <%= 2.days.from_now.to_fs(:db) %>
+
+# 受付が終わった質問
+closed:
+  body: 先月の忘年会は楽しかったですか?
+  start: <%= 10.days.ago.to_fs(:db) %>
+  end: <%= 5.days.ago.to_fs(:db) %>
+
+# まだ受付が始まっていない質問
+upcoming:
+  body: 来年も同じ場所に集まりますか?
+  start: <%= 5.days.from_now.to_fs(:db) %>
+  end: <%= 10.days.from_now.to_fs(:db) %>

@@ -1,6 +1,12 @@
-<h1>Editing Voter</h1>
+<% content_for :title, "Editing voter" %>
 
-<%= render 'form' %>
+<h1>Editing voter</h1>
 
-<%= link_to 'Show', @voter %> |
-<%= link_to 'Back', voters_path %>
+<%= render "form", voter: @voter %>
+
+<br>
+
+<div>
+  <%= link_to "Show this voter", @voter %> |
+  <%= link_to "Back to voters", voters_path %>
+</div>
